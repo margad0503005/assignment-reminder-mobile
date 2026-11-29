@@ -3,6 +3,8 @@
 // Personal data goes to the configured Worker ONLY after a user enables push.
 (() => {
   const API_KEY = 'assignment-push-api-url-v31';
+  // Public server address shared by this project's users (not a secret).
+  const DEFAULT_API_URL = 'https://assignment-reminder-push.margad-reminders.workers.dev';
   const DEVICE_ID_KEY = 'assignment-push-device-id-v31';
   const DEVICE_TOKEN_KEY = 'assignment-push-device-secret-v31';
   const ENABLED_KEY = 'assignment-push-enabled-v31';
@@ -137,7 +139,13 @@
     } catch (e) { setStatus('关闭失败：' + e.message); }
   }
 
-  if (input) input.value = localStorage.getItem(API_KEY) || '';
+  // Automatically use the project's Cloudflare Worker on new devices.
+  // Preserve the user's previous setting if notifications were already configured.
+  if (input) {
+    input.value = localStorage.getItem(API_KEY) || DEFAULT_API_URL;
+    const label = document.querySelector('label[for="push-api-url"]');
+    if (label) label.textContent = '提醒服务网址（已自动配置，通常无需修改）';
+  }
   byId('push-enable')?.addEventListener('click', enablePush);
   byId('push-test')?.addEventListener('click', testPush);
   byId('push-disable')?.addEventListener('click', disablePush);
