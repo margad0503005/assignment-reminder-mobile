@@ -4,3 +4,12 @@
 @media(max-width:839px){.calendar-desktop{display:none}.date-details{display:none}.agenda-heading small{display:block;margin-top:4px}.month-agenda{display:grid;gap:10px}}
 @media(max-width:540px){.app-shell{padding:18px 14px 110px}.site-header{gap:10px;padding-bottom:22px}.brand-icon{height:43px;width:43px;font-size:23px}.brand-copy p{font-size:.66rem}.header-add{width:39px;height:39px}.local-tag{display:none}.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.stat{padding:14px 4px;align-items:center;gap:5px;border-radius:12px}.stat strong{font-size:1.55rem}.stat span{font-size:.66rem}.section-header h3{font-size:1rem}.primary-button,.secondary-button{font-size:.78rem;padding:9px 11px}.filter-tabs{gap:5px}.filter{font-size:.76rem;padding:8px 10px}.task-card{padding:14px}.task-card h4{font-size:1.01rem}.tool-card{padding:15px;gap:11px}.tool-symbol{flex-basis:36px;height:36px}.calendar-toolbar .secondary-button{font-size:.76rem;padding:9px 10px}.calendar-toolbar h3{font-size:1rem}.bottom-nav button{width:95px}.toast{font-size:.79rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* Version 3.1: opt-in push notification controls. */
+.push-label { display:block; margin:12px 0 6px; color:#CAD6E9; font-size:.9rem; }
+.push-input { display:block; width:100%; max-width:100%; box-sizing:border-box; padding:12px 14px;
+  background:#0D1423; color:#F4F7FC; border:1px solid #536583; border-radius:10px; font-size:1rem; }
+.push-input:focus { outline:2px solid #407BEA; outline-offset:2px; }
+.push-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.push-actions button { flex:1 1 140px; min-height:42px; }
+.push-status { margin-top:12px; color:#B1C8E9; font-size:.94rem; overflow-wrap:anywhere; }

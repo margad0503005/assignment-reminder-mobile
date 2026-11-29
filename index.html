@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="./styles.css">
   <title>大学生作业提醒助手 · 手机版</title>
   <script src="./app.js" defer></script>
+  <script src="./push-addon.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -80,7 +81,22 @@
           <article class="tool-card"><div class="tool-symbol">⤓</div><div><h3>备份我的作业</h3><p>导出 JSON 备份或 CSV 表格。换设备时，在新设备上再导入 JSON 即可。</p><div class="inline-buttons"><button class="secondary-button" data-action="export-json">导出 JSON</button><button class="secondary-button" data-action="export-csv">导出 CSV</button></div></div></article>
           <article class="tool-card"><div class="tool-symbol">＋</div><div><h3>加载演示作业</h3><p>适合课堂演示，生成相对当前日期的示例记录，不会覆盖已有作业。</p><button class="secondary-button" data-action="demo">添加演示数据</button></div></article>
         </div>
-        <div class="privacy-note"><strong>使用说明</strong><p>这是离线优先、无需账号的学习原型。作业保存在当前浏览器的本地存储中，默认不会发送到服务器，也不会自动同步到 MacBook。关闭网页后不会自行发送推送通知；日历提醒需要手动导入 .ics 文件。本项目为独立教学原型，与MOOC或超星学习通官方无关。</p></div>
+          <article class="tool-card" id="push-tool-card">
+            <div class="tool-symbol">🔔</div><div>
+              <h3>真实截止提醒（手机推送）</h3>
+              <p>启用后，服务器会接收未完成作业的名称和截止时间，并尝试在提前 3 天、1 天、3 小时发送手机推送。需要将本网页加入 iPhone 主屏幕、允许通知，并连接 Cloudflare 提醒服务。</p>
+              <label for="push-api-url" class="push-label">提醒服务网址（部署 Cloudflare 后填写一次）</label>
+              <input id="push-api-url" class="push-input" type="url" placeholder="https://your-name.workers.dev" autocomplete="url" inputmode="url">
+              <div class="inline-buttons push-actions">
+                <button type="button" class="primary-button" id="push-enable">启用通知</button>
+                <button type="button" class="secondary-button" id="push-test">发送测试通知</button>
+                <button type="button" class="secondary-button" id="push-sync">同步截止提醒</button>
+                <button type="button" class="secondary-button" id="push-disable">停止通知</button>
+              </div>
+              <p id="push-status" class="push-status" role="status">尚未启用服务器推送</p>
+            </div>
+          </article>
+        <div class="privacy-note"><strong>使用说明</strong><p>这是离线优先、无需账号的学习原型。作业保存在当前浏览器的本地存储中，默认不会发送到服务器，也不会自动同步到 MacBook。只有在你主动启用推送通知后，未完成作业名称、截止时间和设备推送信息才会发送到自己配置的提醒服务器；关闭推送可撤销注册。本项目为独立教学原型，与MOOC或超星学习通官方无关。</p></div>
       </section>
     </main>
   </div>

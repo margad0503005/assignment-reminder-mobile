@@ -1,6 +1,6 @@
-const CACHE_NAME = 'assignment-reminder-pwa-v2';
+const CACHE_NAME = 'assignment-reminder-pwa-v3-push';
 const ASSETS = [
-  './', './index.html', './styles.css', './app.js', './manifest.webmanifest',
+  './', './index.html', './styles.css', './app.js', './push-addon.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'
 ];
 self.addEventListener('install', event => {
@@ -23,4 +23,30 @@ self.addEventListener('fetch', event => {
       return response;
     }))
   );
+});
+
+// Version 3.1: Web Push works even while the PWA window is closed.
+self.addEventListener('push', event => {
+  let data = {};
+  try { if (event.data) data = event.data.json(); } catch (_) {}
+  event.waitUntil(self.registration.showNotification(data.title || '作业截止提醒', {
+    body: data.body || '请检查你的作业截止时间',
+    icon: './icon-192.png',
+    badge: './icon-192.png',
+    tag: data.tag || 'assignment-reminder',
+    data: {url: './'}
+  }));
+});
+self.addEventListener('notificationclick', event => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const destination = new URL('./', self.registration.scope).href;
+    const clients = await self.clients.matchAll({type: 'window', includeUncontrolled: true});
+    for (const client of clients) {
+      if (client.url.startsWith(self.registration.scope) && 'focus' in client) {
+        await client.focus(); return;
+      }
+    }
+    if (self.clients.openWindow) await self.clients.openWindow(destination);
+  })());
 });
