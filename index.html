@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0D1423">
+  <meta name="description" content="大学生作业提醒助手：截止日期、月历、作业导入和日历提醒。">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="作业提醒">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>大学生作业提醒助手 · 手机版</title>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="site-header">
+      <div class="brand-icon" aria-hidden="true">✓</div>
+      <div class="brand-copy">
+        <span class="eyebrow">STUDENT PLANNER · MOBILE</span>
+        <h1>我的作业提醒助手 <span class="version">PWA</span></h1>
+        <p>MOOC · 超星学习通 · 集中管理截止时间</p>
+      </div>
+      <button class="icon-button header-add" data-action="add" aria-label="添加作业" title="添加作业">+</button>
+    </header>
+
+    <main>
+      <section id="home-view" class="view is-active" aria-labelledby="home-title">
+        <div class="section-intro">
+          <div><h2 id="home-title">作业概览</h2><p id="today-label" class="muted"></p></div>
+          <span id="save-note" class="local-tag">仅保存在此设备</span>
+        </div>
+        <div class="stats" aria-label="作业统计">
+          <div class="stat"><strong id="count-open">0</strong><span>未完成</span></div>
+          <div class="stat"><strong id="count-urgent">0</strong><span>24小时内</span></div>
+          <div class="stat"><strong id="count-overdue">0</strong><span>已逾期</span></div>
+          <div class="stat"><strong id="count-done">0</strong><span>已完成</span></div>
+        </div>
+        <div id="alert-bar" class="alert-bar" role="status" aria-live="polite"></div>
+        <div class="section-header">
+          <h3>我的作业 <small id="task-total"></small></h3>
+          <button class="primary-button" data-action="add"><span aria-hidden="true">＋</span> 添加作业</button>
+        </div>
+        <label class="search-wrap"><span aria-hidden="true">⌕</span><input id="search-box" placeholder="搜索课程或作业名称" aria-label="搜索作业" type="search" autocomplete="off"></label>
+        <div class="filter-tabs" role="group" aria-label="筛选作业">
+          <button class="filter active" data-filter="all" aria-pressed="true">全部</button>
+          <button class="filter" data-filter="upcoming" aria-pressed="false">未截止</button>
+          <button class="filter" data-filter="overdue" aria-pressed="false">已逾期</button>
+          <button class="filter" data-filter="done" aria-pressed="false">已完成</button>
+        </div>
+        <div id="task-list" class="task-list" aria-live="polite"></div>
+      </section>
+
+      <section id="calendar-view" class="view" aria-labelledby="calendar-title" hidden>
+        <div class="section-intro"><div><h2 id="calendar-title">作业月历</h2><p class="muted">直接看作业名称和截止时间</p></div></div>
+        <div class="calendar-toolbar">
+          <button class="secondary-button" id="prev-month" aria-label="上个月">‹ 上个月</button>
+          <h3 id="month-name" aria-live="polite"></h3>
+          <button class="secondary-button" id="next-month" aria-label="下个月">下个月 ›</button>
+        </div>
+        <p class="calendar-tip">电脑端：每格直接显示作业；手机端：在下方查看本月按日期排列的全部作业。</p>
+        <div class="calendar-desktop">
+          <div class="weekday-bar"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+          <div id="month-grid" class="month-grid"></div>
+        </div>
+        <div id="date-details" class="date-details"></div>
+        <h3 class="agenda-heading">本月全部作业 <small>手机上直接查看，无需逐日点击</small></h3>
+        <div id="month-agenda" class="month-agenda"></div>
+      </section>
+
+      <section id="tools-view" class="view" aria-labelledby="tools-title" hidden>
+        <div class="section-intro"><div><h2 id="tools-title">数据与工具</h2><p class="muted">导入你的 Python 数据，备份作业，导出日历</p></div></div>
+        <div class="tool-list">
+          <article class="tool-card"><div class="tool-symbol">⇩</div><div><h3>导入 Python 作业文件（JSON）</h3><p>从 MacBook 的 <code>assignments.json</code> 转移到手机。不需要修改原始数据格式。</p><button class="primary-button" data-action="import-json">选择 JSON 文件</button></div></article>
+          <article class="tool-card"><div class="tool-symbol">▤</div><div><h3>批量导入 CSV</h3><p>支持 <code>platform,course,name,deadline,done</code> 五列，也支持部分中文列名。自动跳过重复记录。</p><button class="secondary-button" data-action="import-csv">选择 CSV 文件</button></div></article>
+          <article class="tool-card"><div class="tool-symbol">◷</div><div><h3>导出日历提醒（.ics）</h3><p>将未完成、未截止的作业导入 Apple Calendar。包含提前 3 天、1 天、3 小时的提醒。</p><button class="secondary-button" data-action="export-ics">下载 .ics 日历</button></div></article>
+          <article class="tool-card"><div class="tool-symbol">⤓</div><div><h3>备份我的作业</h3><p>导出 JSON 备份或 CSV 表格。换设备时，在新设备上再导入 JSON 即可。</p><div class="inline-buttons"><button class="secondary-button" data-action="export-json">导出 JSON</button><button class="secondary-button" data-action="export-csv">导出 CSV</button></div></div></article>
+          <article class="tool-card"><div class="tool-symbol">＋</div><div><h3>加载演示作业</h3><p>适合课堂演示，生成相对当前日期的示例记录，不会覆盖已有作业。</p><button class="secondary-button" data-action="demo">添加演示数据</button></div></article>
+        </div>
+        <div class="privacy-note"><strong>使用说明</strong><p>这是离线优先、无需账号的学习原型。作业保存在当前浏览器的本地存储中，默认不会发送到服务器，也不会自动同步到 MacBook。关闭网页后不会自行发送推送通知；日历提醒需要手动导入 .ics 文件。本项目为独立教学原型，与MOOC或超星学习通官方无关。</p></div>
+      </section>
+    </main>
+  </div>
+
+  <nav class="bottom-nav" aria-label="主导航">
+    <button data-view="home" class="selected" aria-current="page"><span class="nav-icon" aria-hidden="true">☷</span><span>作业</span></button>
+    <button data-view="calendar"><span class="nav-icon" aria-hidden="true">▦</span><span>月历</span></button>
+    <button data-view="tools"><span class="nav-icon" aria-hidden="true">⚙</span><span>工具</span></button>
+  </nav>
+
+  <dialog id="task-dialog" aria-labelledby="dialog-title">
+    <form id="task-form" novalidate>
+      <div class="dialog-head"><h2 id="dialog-title">添加作业</h2><button type="button" class="icon-button" data-action="close-dialog" aria-label="关闭">×</button></div>
+      <label>学习平台<select name="platform" id="form-platform" required><option value="中国大学MOOC">中国大学MOOC</option><option value="超星学习通">超星学习通</option><option value="其他">其他</option></select></label>
+      <label>课程名称<input name="course" id="form-course" maxlength="100" placeholder="例如：程序设计基础" required></label>
+      <label>作业名称<input name="name" id="form-name" maxlength="140" placeholder="例如：第八周练习" required></label>
+      <label>截止时间<input name="deadline" id="form-deadline" type="datetime-local" required></label>
+      <p id="form-error" class="form-error" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-button" data-action="close-dialog">取消</button><button type="submit" class="primary-button">保存作业</button></div>
+    </form>
+  </dialog>
+
+  <input id="json-file" type="file" accept=".json,application/json" hidden>
+  <input id="csv-file" type="file" accept=".csv,text/csv" hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "大学生智能作业提醒助手",
+  "short_name": "作业提醒",
+  "description": "统一管理MOOC、超星学习通等课程作业的截止时间。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0D1423",
+  "theme_color": "#0D1423",
+  "icons": [
+    {"src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable"},
+    {"src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
