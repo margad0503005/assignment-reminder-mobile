@@ -13,3 +13,10 @@
 .push-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .push-actions button { flex:1 1 140px; min-height:42px; }
 .push-status { margin-top:12px; color:#B1C8E9; font-size:.94rem; overflow-wrap:anywhere; }
+
+/* Fix iPhone header overlapping the status bar */
+@media (max-width: 540px) {
+  .app-shell {
+    padding-top: calc(34px + env(safe-area-inset-top, 0px));
+  }
+}
