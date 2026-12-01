@@ -1,4 +1,4 @@
-const CACHE_NAME = 'assignment-reminder-pwa-v3-push-default-server-v1';
+const CACHE_NAME = 'assignment-reminder-pwa-v3-push-default-server-v2';
 const ASSETS = [
   './', './index.html', './styles.css', './app.js', './push-addon.js', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png'
